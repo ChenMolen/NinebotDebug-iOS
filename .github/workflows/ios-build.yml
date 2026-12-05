@@ -1,15 +1,12 @@
 name: iOS build (unsigned IPA)
-
-# macOS required (CoreBluetooth / SwiftUI / UIKit). Triggered manually: this
-# workspace routes GitHub runners to Namespace Ubuntu profiles, where macOS
-# labels are not available.
+# macOS required (CoreBluetooth / SwiftUI / UIKit). Triggered manually.
+# 注：macos-14 runner 已于 2026-11-02 被 GitHub 下线，改用 macos-15。
 on:
   workflow_dispatch:
-
 jobs:
   build-ios:
     name: Build unsigned IPA
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
